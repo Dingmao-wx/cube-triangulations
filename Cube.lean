@@ -7,3 +7,7 @@ import Cube.Family
 import Cube.Layer
 import Cube.Scalar
 import Cube.ConeCell
+import Cube.Minima
+import Cube.Profile
+import Cube.Midpoint
+import Cube.Extras

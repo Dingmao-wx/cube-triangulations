@@ -6,7 +6,21 @@ Northwest A&F University, Yangling, China.
 
 ## Scope
 
-Lean 4 verifies the regular triangulation upper bound in Theorem 1 (equation (1)), the existence of a minimum over **all** face-to-face corner triangulations, the limit zero in Corollary 2 and both orders of magnitude in the efficiency estimate. These statements have no geometric or probabilistic hypotheses left to discharge. Lean also proves Lemma 6 and the finite inequality (5) of Proposition 7 for every finite cover with real vertices. The asymptotic lower constant in (2) remains to be formalized.
+The seven numbered mathematical results and equations (1) through (7) are formalized in the namespace `CubeEfficiency`. The following table gives entry points. The statements use equivalent integral, finite-sum and limit formulations.
+
+| Paper | Lean declarations |
+| --- | --- |
+| Theorem 1, (1) and (2) | `exists_efficient_lift`, `minimum_attained`, `Rate.cover_attained`, `Rate.dissection_attained`, `Rate.sandwich`, `Rate.three_bounds` |
+| Corollary 2 | `efficiency_limit`, `efficiency_order`, `Rate.sharp_efficiency`, `Rate.three_log_orders`, `Rate.beats_geometric` |
+| Lemma 3 | `ae_isTri`, `triangulation_ae`, `corner_used` |
+| Lemma 4, (3) | `event_probability`, `expected_cells`, `expected_integrable`, `expected_integral` |
+| Proposition 5, (4) | `Profile.conditional_second`, `Profile.profile_bound`, `Profile.K_integral`, `Profile.proposition_five` |
+| Lemma 6 | `Cone.centroid_measurable`, `classical_volume` |
+| Proposition 7, (5) | `Cone.finite_cover`, `cover_formula`, `Rate.cover_rate`, `Rate.minimum_rate` |
+| Layer integral (6) and tangent envelope (7) | `layer_identity`, `Sampling.layer_bound`, `Sampling.cell_tail`, `Sampling.family_envelope`, `Sampling.logWeight_eq`, `Sampling.tangent_eq` |
+| Section 6 | `Rate.R_tendsto`, `Rate.gap_limit`, `Rate.constant_ratio` |
+
+The minima C, D and T are `Rate.coverMin`, `Rate.dissectionMin` and `minimum`. The random heights are integrated against their joint density. In (6) the interval is open on the left and closed on the right. In (7) a witness in the finite family realizes the required inequality.
 
 ## Reproduction
 
@@ -30,8 +44,16 @@ The first command needs network access unless the dependencies are already cache
 
 8. Cube/Reciprocal.lean proves the deterministic leave-one-out inequality and the bound for finite exchangeable laws used in Proposition 7. Cube/Sampling.lean specializes this to independent draws with arbitrary finite barycentric probabilities. Sampling.envelope proves the pointwise tangent envelope (7) with one common sample for all coordinates. Cube/Family.lean constructs the fixed family of tangents. Theorems family_card, plane_diff and density_domination give the binomial cardinality bound, oscillation estimate and pointwise domination of the product density. Cube/Layer.lean proves the layer integral estimate, the product integral on the cube and the passage to arbitrary overlapping covers. Sampling.cover_estimate assumes the superlevel volume estimate explicitly. Cube/Scalar.lean evaluates the scalar integral and proves the superlevel estimate assuming the centroid inequality on compact subsets. Sampling.finite_cover_of_centroid proves the finite covering bound with that hypothesis explicit. Cone.finite_cover discharges it for the stated constant and quantifies over arbitrary finite index types.
 
+9. Cube/CoverRate.lean proves Proposition 7 with an explicit eventual error coefficient of 13. Cube/Minima.lean defines the two arbitrary-vertex minima by taking the least cardinality over covers by full-dimensional simplices, with pairwise disjoint interiors required for dissections. Rate.sandwich embeds corner triangulations into that class. Rate.three_bounds, Rate.three_log_orders and Rate.sharp_efficiency give the normalized bounds, logarithmic growth and scaled efficiency constants in Theorem 1 and Corollary 2.
+
+10. Cube/Profile.lean derives the determinant second moment at fixed column sums by separating exponential characters in the existing Bernoulli moment identity. Profile.conditional_second and Profile.conditional_first are unnormalized sums over each fiber, including empty fibers. Profile.profile_bound averages the resulting estimate under the product law.
+
+11. Cube/Beta.lean and Cube/Midpoint.lean integrate the conditional bound and prove strict improvement for each positive dimension. `Profile.R n` denotes the paper's R with index n+1. The exponent in the bound on the improvement factor is 1/2 minus (2√2/π)√n.
+
+12. Cube/Extras.lean connects the integral and probability formulations with the geometric statements. Cube/Comparison.lean and Cube/Gap.lean compare the explicit bounds using the ceiling of the square of `Rate.scale n`, where the scale is the cube root of n/log n. The logarithm of the ratio divided by n tends to 1/2. This limit concerns the estimates. The ratio of the actual minima remains undetermined.
+
 ## Audit
 
-The reports use only propext, Classical.choice and Quot.sound. The audit lists the dependencies of twenty-nine theorems. It does not replace inspection of the definitions or establish priority of the mathematical results. The manuscript describes the use of AI tools in the development of the code and proofs.
+The reports use only propext, Classical.choice and Quot.sound. The audit lists the dependencies of fifty-four declarations. It does not replace inspection of the definitions or establish priority of the mathematical results. The manuscript describes the use of AI tools in the development of the code and proofs.
 
-The conditional column-sum improvement in Proposition 5 and the asymptotic error estimate in Proposition 7 are not verified here. The formalization does not determine exact minimum counts in every dimension. OpenAI ChatGPT and Codex assisted in developing the proofs and Lean code.
+The formalization does not determine exact minimum counts in every dimension. OpenAI ChatGPT and Codex assisted in developing the proofs and Lean code.
